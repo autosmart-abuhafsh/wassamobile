@@ -1,0 +1,6 @@
+{
+  "name": "WASSA — Haramain Digital Service & Commerce Hub",
+  "description": "Semua Kebutuhan Tanah Suci, Dalam Genggaman. Platform katalog produk, direktori jasa, dan penghubung jamaah Indonesia dengan mitra lokal di Makkah dan Madinah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
