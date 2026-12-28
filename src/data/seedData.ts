@@ -914,7 +914,6 @@ export const SEED_DATASET: WassaDataset = {
   },
   appsScript: {
     webAppUrl: '',
-    apiKey: '',
     autoSyncOnSave: false,
     lastStatus: 'idle',
     lastMessage: 'Belum terhubung ke Google Apps Script.',

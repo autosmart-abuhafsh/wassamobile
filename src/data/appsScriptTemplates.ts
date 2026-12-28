@@ -74,26 +74,8 @@ function setupWassaDatabase() {
     sheet.autoResizeColumns(1, headers.length);
   });
 
-  // Inisialisasi API key kosong di ScriptProperties agar bisa diisi manual
-  var props = PropertiesService.getScriptProperties();
-  if (!props.getProperty('WASSA_API_KEY')) {
-    props.setProperty('WASSA_API_KEY', '');
-  }
-
   Logger.log('Setup database WASSA selesai! Silakan deploy Code.gs sebagai Web App.');
   return { ok: true, message: 'Seluruh sheet WASSA berhasil disiapkan.' };
-}
-
-/**
- * Helper opsional: mengatur API Key server untuk mengamankan sinkronisasi.
- * Ubah nilai secret di bawah sebelum dijalankan, lalu hapus dari kode.
- */
-function setWassaApiKey(secretKey) {
-  if (!secretKey || String(secretKey).length < 8) {
-    throw new Error('API Key minimal 8 karakter.');
-  }
-  PropertiesService.getScriptProperties().setProperty('WASSA_API_KEY', String(secretKey));
-  return { ok: true, message: 'WASSA_API_KEY berhasil disimpan di ScriptProperties.' };
 }
 `;
 
@@ -114,16 +96,6 @@ function jsonResponse(payload) {
   return ContentService
     .createTextOutput(JSON.stringify(payload))
     .setMimeType(ContentService.MimeType.JSON);
-}
-
-function getApiKey_() {
-  return PropertiesService.getScriptProperties().getProperty('WASSA_API_KEY') || '';
-}
-
-function verifyToken_(provided) {
-  var expected = getApiKey_();
-  if (!expected) return true; // Jika kosong, izinkan untuk pengujian awal
-  return String(provided || '') === expected;
 }
 
 function readSheetObjects_(sheetName) {
@@ -201,10 +173,6 @@ function doGet(e) {
   }
 
   if (action === 'pullAll') {
-    if (!verifyToken_(params.apiKey)) {
-      return jsonResponse({ ok: false, error: 'API Key tidak valid.' });
-    }
-
     var settingsRows = readSheetObjects_('SETTINGS');
     var settingsObj = null;
     if (settingsRows.length > 0) {
@@ -240,10 +208,6 @@ function doPost(e) {
     body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
   } catch (err) {
     return jsonResponse({ ok: false, error: 'Body JSON tidak valid.' });
-  }
-
-  if (!verifyToken_(body.apiKey)) {
-    return jsonResponse({ ok: false, error: 'API Key tidak valid.' });
   }
 
   var action = body.action || '';

@@ -22,14 +22,12 @@ export function AdminAppsScriptPanel() {
 
   const initial = dataset.appsScript ?? {
     webAppUrl: '',
-    apiKey: '',
     autoSyncOnSave: false,
     lastStatus: 'idle' as const,
     lastMessage: 'Belum terhubung ke Google Apps Script.',
   };
 
   const [webAppUrl, setWebAppUrl] = useState(initial.webAppUrl);
-  const [apiKey, setApiKey] = useState(initial.apiKey);
   const [autoSyncOnSave, setAutoSyncOnSave] = useState(initial.autoSyncOnSave);
   const [activeFile, setActiveFile] = useState<'setup' | 'code'>('setup');
   const [copiedFile, setCopiedFile] = useState<'setup' | 'code' | null>(null);
@@ -44,7 +42,6 @@ export function AdminAppsScriptPanel() {
     const next = {
       ...initial,
       webAppUrl: trimmedUrl,
-      apiKey: apiKey.trim(),
       autoSyncOnSave,
     };
     updateAppsScriptConfig(next);
@@ -206,23 +203,6 @@ export function AdminAppsScriptPanel() {
           </div>
 
           <div className="md:col-span-2">
-            <label
-              htmlFor="gas-key"
-              className="block text-xs font-semibold text-[#171717] dark:text-[#F5F5F2]"
-            >
-              API Key Server (opsional — sesuai ScriptProperties WASSA_API_KEY)
-            </label>
-            <input
-              id="gas-key"
-              type="password"
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-              placeholder="Kosongkan jika belum diatur di ScriptProperties"
-              className="mt-1.5 h-10 w-full rounded-lg border border-[#EAEAEA] bg-transparent px-3 font-mono text-xs text-[#171717] focus:border-[#171717] focus:outline-none dark:border-[#333333] dark:text-white dark:focus:border-[#F5C400]"
-            />
-          </div>
-
-          <div className="md:col-span-2">
             <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[#171717] dark:text-[#E5E5DF]">
               <input
                 type="checkbox"
@@ -298,7 +278,6 @@ export function AdminAppsScriptPanel() {
           <li>Buat Google Spreadsheet baru lalu buka <strong>Extensions → Apps Script</strong>.</li>
           <li>Buat 2 file skrip bernama <strong>Setup.gs</strong> dan <strong>Code.gs</strong>, lalu tempel kode di bawah.</li>
           <li>Jalankan fungsi <code>setupWassaDatabase()</code> di file <strong>Setup.gs</strong> satu kali untuk membuat semua sheet otomatis.</li>
-          <li>(Opsional) Jalankan <code>setWassaApiKey(&quot;kunci-rahasia&quot;)</code> untuk mengamankan endpoint sinkronisasi.</li>
           <li>Klik <strong>Deploy → New deployment → Web app</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>).</li>
           <li>Salin URL <code>/exec</code> yang dihasilkan ke kolom di atas, lalu tekan <strong>Uji Koneksi</strong> dan <strong>Kirim Data ke Sheets</strong>.</li>
         </ol>

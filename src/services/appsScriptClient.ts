@@ -41,7 +41,6 @@ export async function pushDatasetToAppsScript(
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({
       action: 'syncAll',
-      apiKey: config.apiKey || '',
       dataset,
     }),
   });
@@ -63,10 +62,8 @@ export async function pullDatasetFromAppsScript(
   }
 
   const sep = config.webAppUrl.includes('?') ? '&' : '?';
-  const query = new URLSearchParams({ action: 'pullAll' });
-  if (config.apiKey) query.set('apiKey', config.apiKey);
 
-  const res = await fetch(`${config.webAppUrl.trim()}${sep}${query.toString()}`, {
+  const res = await fetch(`${config.webAppUrl.trim()}${sep}action=pullAll`, {
     method: 'GET',
   });
 

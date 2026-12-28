@@ -151,7 +151,6 @@ export interface AdminUser {
 
 export interface AppsScriptConfig {
   webAppUrl: string;
-  apiKey: string;
   autoSyncOnSave: boolean;
   lastSyncedAt?: string;
   lastStatus?: 'connected' | 'error' | 'idle';
