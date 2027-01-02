@@ -9,12 +9,15 @@ import {
   FileCheck2,
   Flame,
   Gift,
+  Home,
   LayoutGrid,
   Shirt,
   ShoppingBag,
   Sparkles,
+  Store,
   UserRound,
   Utensils,
+  WashingMachine,
 } from 'lucide-react';
 
 const ICON_MAP = {
@@ -33,6 +36,9 @@ const ICON_MAP = {
   UserRound,
   Droplets,
   Flame,
+  Home,
+  Store,
+  WashingMachine,
   LayoutGrid,
 };
 

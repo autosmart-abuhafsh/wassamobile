@@ -35,11 +35,13 @@ export function AboutPage() {
 
           <div className="flex justify-center md:justify-end">
             <div className="flex flex-col items-center rounded-2xl border border-[#EAEAEA] bg-white p-8 text-center dark:border-[#2C2C2C] dark:bg-[#171717]">
-              <img
-                src={WASSA_ASSETS.logo}
-                alt="Logo resmi WASSA"
-                className="h-44 w-44 rounded-full object-cover"
-              />
+              <span className="inline-flex h-44 w-44 items-center justify-center overflow-hidden rounded-full bg-[#F5C400] shadow-sm">
+                <img
+                  src={WASSA_ASSETS.logo}
+                  alt="Logo resmi WASSA"
+                  className="h-full w-full scale-[1.15] object-cover"
+                />
+              </span>
               <p className="mt-4 font-display text-lg font-bold text-[#171717] dark:text-white">WASSA</p>
               <p className="mt-1 text-xs text-[#666666] dark:text-[#B5B5AE]">Haramain Digital Service & Commerce Hub</p>
             </div>
@@ -108,7 +110,7 @@ export function AboutPage() {
         </section>
 
         {/* CTA Gabung Mitra */}
-        <section className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#F5C400] p-8 md:flex-row md:items-center md:p-10">
+        <section className="mt-10 flex flex-col items-stretch justify-between gap-5 rounded-2xl bg-[#F5C400] p-6 sm:mt-14 sm:gap-6 sm:p-8 md:flex-row md:items-center md:p-10">
           <div className="max-w-xl">
             <h2 className="font-display text-2xl font-bold text-[#171717] md:text-3xl">
               Punya Produk atau Jasa di Makkah & Madinah?
@@ -118,14 +120,18 @@ export function AboutPage() {
             </p>
           </div>
 
-          <WhatsAppButton
-            entityType="general"
-            entityId="gabung-mitra"
-            entityName="Pendaftaran Mitra WASSA"
-            message={buildGeneralMessage('mitra')}
-            label="Gabung Menjadi Mitra WASSA"
-            variant="black"
-          />
+          <div className="shrink-0">
+            <WhatsAppButton
+              entityType="general"
+              entityId="gabung-mitra"
+              entityName="Pendaftaran Mitra WASSA"
+              message={buildGeneralMessage('mitra')}
+              label="Gabung Menjadi Mitra WASSA"
+              variant="black"
+              fullWidth
+              className="md:w-auto md:whitespace-nowrap"
+            />
+          </div>
         </section>
       </div>
     </div>

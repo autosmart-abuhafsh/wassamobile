@@ -13,16 +13,18 @@ export function Footer() {
   const featuredCats = dataset.categories.slice(0, 6);
 
   return (
-    <footer className="border-t border-[#262626] bg-[#101010] pb-20 text-white md:pb-0">
-      <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="border-t border-[#262626] bg-[#101010] pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-white md:pb-0">
+      <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3">
-              <img
-                src={WASSA_ASSETS.logo}
-                alt="Logo WASSA"
-                className="h-11 w-11 rounded-full object-cover"
-              />
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F5C400]">
+                <img
+                  src={WASSA_ASSETS.logo}
+                  alt="Logo WASSA"
+                  className="h-full w-full scale-[1.15] object-cover"
+                />
+              </span>
               <div>
                 <p className="font-display text-xl font-extrabold tracking-tight text-white">
                   {dataset.settings.appName}

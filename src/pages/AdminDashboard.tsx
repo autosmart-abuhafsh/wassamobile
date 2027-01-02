@@ -122,11 +122,13 @@ export function AdminDashboard() {
         <div className="relative w-full max-w-md rounded-2xl border border-[#EAEAEA] bg-white p-7 shadow-sm sm:p-8 dark:border-[#2C2C2C] dark:bg-[#171717]">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <img
-                src={WASSA_ASSETS.logo}
-                alt="Logo WASSA"
-                className="h-11 w-11 rounded-full object-cover"
-              />
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F5C400]">
+                <img
+                  src={WASSA_ASSETS.logo}
+                  alt="Logo WASSA"
+                  className="h-full w-full scale-[1.15] object-cover"
+                />
+              </span>
               <div>
                 <h1 className="font-display text-xl font-bold text-[#171717] dark:text-white">
                   Admin WASSA
@@ -288,37 +290,59 @@ export function AdminDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8F8F5] pb-16 lg:flex lg:pb-0 dark:bg-[#0E0E0E]">
-      {/* Sidebar Hitam */}
-      <aside className="flex flex-col bg-[#171717] text-white lg:w-64 lg:shrink-0 dark:border-r dark:border-[#262626] dark:bg-[#101010]">
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-          <div className="flex items-center gap-2.5">
-            <img
-              src={WASSA_ASSETS.logo}
-              alt="Logo WASSA"
-              className="h-9 w-9 rounded-full object-cover"
-            />
-            <div>
-              <p className="font-display text-sm font-bold text-white">WASSA Admin</p>
-              <p className="text-[11px] text-[#F5C400]">
+    <div className="min-h-screen bg-[#F8F8F5] pb-12 lg:flex lg:pb-0 dark:bg-[#0E0E0E]">
+      {/* Sidebar Hitam (Sticky top bar on mobile) */}
+      <aside className="sticky top-0 z-30 flex flex-col bg-[#171717] text-white lg:static lg:w-64 lg:shrink-0 dark:border-b dark:border-[#262626] lg:dark:border-r lg:dark:border-b-0 dark:bg-[#101010]">
+        <div className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3 lg:px-5 lg:py-4">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F5C400]">
+              <img
+                src={WASSA_ASSETS.logo}
+                alt="Logo WASSA"
+                className="h-full w-full scale-[1.15] object-cover"
+              />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate font-display text-sm font-bold text-white">WASSA Admin</p>
+              <p className="truncate text-[11px] text-[#F5C400]">
                 {isDemoMode ? 'Mode Demo Lokal' : 'Apps Script Aktif'}
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? 'Ganti ke Light Mode' : 'Ganti ke Dark Mode'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-[#F5C400] hover:bg-white/10"
-          >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => navigate({ page: 'home' })}
+              aria-label="Kembali ke Situs"
+              title="Kembali ke Situs"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-[#E5E5DF] hover:bg-white/10 lg:hidden"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              aria-label="Logout Admin"
+              title="Logout"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-[#E5E5DF] hover:bg-white/10 lg:hidden"
+            >
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Ganti ke Light Mode' : 'Ganti ke Dark Mode'}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-[#F5C400] hover:bg-white/10 lg:h-8 lg:w-8"
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
 
         <nav
           aria-label="Menu Admin"
-          className="flex gap-1 overflow-x-auto px-3 py-3 lg:flex-1 lg:flex-col lg:overflow-visible"
+          className="no-scrollbar flex gap-1 overflow-x-auto px-3 py-2.5 lg:flex-1 lg:flex-col lg:overflow-visible lg:py-3"
         >
           {MENU_ITEMS.map(({ id, label, Icon }) => {
             const active = tab === id;
@@ -327,7 +351,7 @@ export function AdminDashboard() {
                 key={id}
                 type="button"
                 onClick={() => setTab(id)}
-                className={`flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-left text-xs font-semibold whitespace-nowrap transition-colors ${
+                className={`flex min-h-[38px] shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold whitespace-nowrap transition-colors lg:gap-2.5 lg:px-3.5 lg:py-2.5 ${
                   active
                     ? 'bg-[#F5C400] text-[#171717]'
                     : 'text-[#D0D0CA] hover:bg-white/10 hover:text-white'
@@ -361,10 +385,10 @@ export function AdminDashboard() {
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 p-4 sm:p-6 lg:p-8">
+      <div className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
         <div className="mx-auto max-w-[1080px]">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#EAEAEA] bg-white px-4 py-3 text-xs text-[#555555] dark:border-[#2C2C2C] dark:bg-[#171717] dark:text-[#C8C8C4]">
-            <p>
+          <div className="mb-5 flex flex-col justify-between gap-2 rounded-xl border border-[#EAEAEA] bg-white px-4 py-3 text-xs text-[#555555] sm:mb-6 sm:flex-row sm:items-center dark:border-[#2C2C2C] dark:bg-[#171717] dark:text-[#C8C8C4]">
+            <p className="leading-relaxed">
               <strong className="text-[#171717] dark:text-white">
                 {isDemoMode ? 'Mode Demo Lokal:' : 'Terhubung Google Sheets:'}
               </strong>{' '}
@@ -375,14 +399,14 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={() => setTab('apps-script')}
-              className="font-semibold text-[#171717] underline hover:text-[#8B6F00] dark:text-[#F5C400]"
+              className="w-fit shrink-0 font-semibold text-[#171717] underline hover:text-[#8B6F00] dark:text-[#F5C400]"
             >
               Buka Apps Script
             </button>
           </div>
 
           {tab === 'overview' && (
-            <div className="space-y-8">
+            <div className="space-y-6 sm:space-y-8">
               <div>
                 <h1 className="font-display text-2xl font-bold text-[#171717] dark:text-white">
                   Overview Dashboard
@@ -392,17 +416,19 @@ export function AdminDashboard() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-                {kpis.map(({ label, value, Icon }) => (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+                {kpis.map(({ label, value, Icon }, idx) => (
                   <div
                     key={label}
-                    className="rounded-xl border border-[#EAEAEA] bg-white p-5 dark:border-[#2C2C2C] dark:bg-[#171717]"
+                    className={`rounded-xl border border-[#EAEAEA] bg-white p-4 sm:p-5 dark:border-[#2C2C2C] dark:bg-[#171717] ${
+                      idx === kpis.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                    }`}
                   >
-                    <div className="flex items-center justify-between text-[#666666] dark:text-[#B5B5AE]">
+                    <div className="flex items-center justify-between gap-2 text-[#666666] dark:text-[#B5B5AE]">
                       <span className="text-xs font-medium">{label}</span>
-                      <Icon className="h-4 w-4 text-[#171717] dark:text-[#F5C400]" aria-hidden="true" />
+                      <Icon className="h-4 w-4 shrink-0 text-[#171717] dark:text-[#F5C400]" aria-hidden="true" />
                     </div>
-                    <p className="mt-3 font-display text-3xl font-bold text-[#171717] tabular-nums dark:text-white">
+                    <p className="mt-2 font-display text-2xl font-bold text-[#171717] tabular-nums sm:mt-3 sm:text-3xl dark:text-white">
                       {value}
                     </p>
                   </div>

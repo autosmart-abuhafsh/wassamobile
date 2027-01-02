@@ -85,11 +85,13 @@ export function SplashLoader({ durationMs = 3500, onFinish }: SplashLoaderProps)
             />
           </svg>
 
-          <img
-            src={WASSA_ASSETS.logo}
-            alt="Logo WASSA"
-            className="wassa-splash-float relative h-32 w-32 rounded-full object-cover shadow-[0_18px_50px_rgba(245,196,0,0.28)] sm:h-36 sm:w-36"
-          />
+          <span className="wassa-splash-float relative inline-flex h-32 w-32 items-center justify-center overflow-hidden rounded-full bg-[#F5C400] shadow-[0_18px_50px_rgba(245,196,0,0.28)] sm:h-36 sm:w-36">
+            <img
+              src={WASSA_ASSETS.logo}
+              alt="Logo WASSA"
+              className="h-full w-full scale-[1.15] object-cover"
+            />
+          </span>
         </div>
 
         <p className="mt-6 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">

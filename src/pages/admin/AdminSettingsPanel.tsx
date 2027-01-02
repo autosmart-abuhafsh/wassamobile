@@ -342,18 +342,18 @@ export function AdminAccountPanel({ onLogout }: { onLogout: () => void }) {
           Gunakan fitur ini untuk memindahkan data ke database/Google Sheets atau mereset katalog demo.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#171717] px-4 py-2 text-xs font-semibold text-[#171717] hover:bg-[#171717] hover:text-white dark:border-[#F5C400] dark:text-[#F5C400] dark:hover:bg-[#F5C400] dark:hover:text-[#171717]"
+            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-[#171717] px-4 py-2 text-xs font-semibold text-[#171717] hover:bg-[#171717] hover:text-white dark:border-[#F5C400] dark:text-[#F5C400] dark:hover:bg-[#F5C400] dark:hover:text-[#171717]"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
+            <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Ekspor JSON</span>
           </button>
 
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#EAEAEA] bg-[#F8F8F5] px-4 py-2 text-xs font-semibold text-[#171717] hover:bg-[#EAEAE4] dark:border-[#333333] dark:bg-[#222222] dark:text-white">
-            <Upload className="h-4 w-4" aria-hidden="true" />
+          <label className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#EAEAEA] bg-[#F8F8F5] px-4 py-2 text-xs font-semibold text-[#171717] hover:bg-[#EAEAE4] dark:border-[#333333] dark:bg-[#222222] dark:text-white">
+            <Upload className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Impor JSON</span>
             <input type="file" accept="application/json" onChange={handleImport} className="sr-only" />
           </label>
@@ -361,9 +361,9 @@ export function AdminAccountPanel({ onLogout }: { onLogout: () => void }) {
           <button
             type="button"
             onClick={resetDemoData}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#EAEAEA] px-4 py-2 text-xs font-semibold text-[#A12020] hover:bg-[#FDF2F2] dark:border-[#4A2020] dark:text-[#FCA5A5] dark:hover:bg-[#2A1515]"
+            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-[#EAEAEA] px-4 py-2 text-xs font-semibold text-[#A12020] hover:bg-[#FDF2F2] dark:border-[#4A2020] dark:text-[#FCA5A5] dark:hover:bg-[#2A1515]"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Reset Data Demo</span>
           </button>
         </div>

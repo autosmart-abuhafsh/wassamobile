@@ -215,13 +215,13 @@ export function AdminAppsScriptPanel() {
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-2.5">
+        <div className="mt-5 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
           <button
             type="button"
             onClick={saveConfig}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#171717] px-4 text-xs font-semibold text-white hover:bg-[#2a2a2a] dark:bg-[#F5C400] dark:text-[#171717] dark:hover:bg-[#dfb200]"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#171717] px-4 text-xs font-semibold text-white hover:bg-[#2a2a2a] sm:w-auto dark:bg-[#F5C400] dark:text-[#171717] dark:hover:bg-[#dfb200]"
           >
-            <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <Link2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Simpan Konfigurasi</span>
           </button>
 
@@ -229,9 +229,9 @@ export function AdminAppsScriptPanel() {
             type="button"
             disabled={busy !== null}
             onClick={handlePing}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#EAEAEA] bg-white px-4 text-xs font-semibold text-[#171717] hover:border-[#171717] disabled:opacity-50 dark:border-[#333333] dark:bg-[#222222] dark:text-white"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#EAEAEA] bg-white px-4 text-xs font-semibold text-[#171717] hover:border-[#171717] disabled:opacity-50 sm:w-auto dark:border-[#333333] dark:bg-[#222222] dark:text-white"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${busy === 'ping' ? 'animate-spin' : ''}`} aria-hidden="true" />
+            <RefreshCw className={`h-3.5 w-3.5 shrink-0 ${busy === 'ping' ? 'animate-spin' : ''}`} aria-hidden="true" />
             <span>Uji Koneksi</span>
           </button>
 
@@ -239,9 +239,9 @@ export function AdminAppsScriptPanel() {
             type="button"
             disabled={busy !== null}
             onClick={handlePush}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#F5C400] px-4 text-xs font-semibold text-[#171717] hover:bg-[#dfb200] disabled:opacity-50"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#F5C400] px-4 text-xs font-semibold text-[#171717] hover:bg-[#dfb200] disabled:opacity-50 sm:w-auto"
           >
-            <CloudUpload className="h-3.5 w-3.5" aria-hidden="true" />
+            <CloudUpload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Kirim Data ke Sheets</span>
           </button>
 
@@ -249,9 +249,9 @@ export function AdminAppsScriptPanel() {
             type="button"
             disabled={busy !== null}
             onClick={handlePull}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#171717] px-4 text-xs font-semibold text-[#171717] hover:bg-[#171717] hover:text-white disabled:opacity-50 dark:border-[#F5C400] dark:text-[#F5C400] dark:hover:bg-[#F5C400] dark:hover:text-[#171717]"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#171717] px-4 text-xs font-semibold text-[#171717] hover:bg-[#171717] hover:text-white disabled:opacity-50 sm:w-auto dark:border-[#F5C400] dark:text-[#F5C400] dark:hover:bg-[#F5C400] dark:hover:text-[#171717]"
           >
-            <CloudDownload className="h-3.5 w-3.5" aria-hidden="true" />
+            <CloudDownload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Tarik Data dari Sheets</span>
           </button>
         </div>
@@ -270,7 +270,7 @@ export function AdminAppsScriptPanel() {
       </div>
 
       {/* Panduan Deploy Singkat */}
-      <div className="rounded-xl border border-[#EAEAEA] bg-white p-6 dark:border-[#2C2C2C] dark:bg-[#171717]">
+      <div className="rounded-xl border border-[#EAEAEA] bg-white p-4 sm:p-6 dark:border-[#2C2C2C] dark:bg-[#171717]">
         <h3 className="font-display text-sm font-bold text-[#171717] dark:text-white">
           Langkah Pemasangan di Google Sheets
         </h3>
@@ -285,12 +285,12 @@ export function AdminAppsScriptPanel() {
 
       {/* Viewer 2 File: Setup.gs & Code.gs */}
       <div className="overflow-hidden rounded-xl border border-[#EAEAEA] bg-[#111111] text-white dark:border-[#2C2C2C]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
-          <div className="inline-flex rounded-lg bg-white/10 p-1">
+        <div className="flex flex-col gap-2.5 border-b border-white/10 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
+          <div className="grid grid-cols-2 rounded-lg bg-white/10 p-1 sm:inline-flex">
             <button
               type="button"
               onClick={() => setActiveFile('setup')}
-              className={`rounded-md px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+              className={`min-h-[34px] rounded-md px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
                 activeFile === 'setup'
                   ? 'bg-[#F5C400] text-[#171717]'
                   : 'text-[#D6D6CE] hover:text-white'
@@ -301,7 +301,7 @@ export function AdminAppsScriptPanel() {
             <button
               type="button"
               onClick={() => setActiveFile('code')}
-              className={`rounded-md px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+              className={`min-h-[34px] rounded-md px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
                 activeFile === 'code'
                   ? 'bg-[#F5C400] text-[#171717]'
                   : 'text-[#D6D6CE] hover:text-white'
@@ -311,21 +311,21 @@ export function AdminAppsScriptPanel() {
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="grid grid-cols-2 items-center gap-2 sm:flex">
             <button
               type="button"
               onClick={() => handleCopy(activeFile)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold text-white hover:border-[#F5C400] hover:text-[#F5C400]"
+              className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold text-white hover:border-[#F5C400] hover:text-[#F5C400]"
             >
               {copiedFile === activeFile ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#F5C400]" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#F5C400]" aria-hidden="true" />
                   <span>Disalin</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Salin {activeFile === 'setup' ? 'Setup.gs' : 'Code.gs'}</span>
+                  <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Salin</span>
                 </>
               )}
             </button>
@@ -333,15 +333,15 @@ export function AdminAppsScriptPanel() {
             <button
               type="button"
               onClick={() => handleDownload(activeFile)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#F5C400] px-3 py-1.5 text-xs font-semibold text-[#171717] hover:bg-[#dfb200]"
+              className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-lg bg-[#F5C400] px-3 py-1.5 text-xs font-semibold text-[#171717] hover:bg-[#dfb200]"
             >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Unduh</span>
             </button>
           </div>
         </div>
 
-        <pre className="max-h-[420px] overflow-auto p-4 font-mono text-[11px] leading-relaxed text-[#E5E5DF]">
+        <pre className="max-h-[360px] overflow-auto p-3.5 font-mono text-[11px] leading-relaxed text-[#E5E5DF] sm:max-h-[420px] sm:p-4">
           <code>{currentCode}</code>
         </pre>
       </div>

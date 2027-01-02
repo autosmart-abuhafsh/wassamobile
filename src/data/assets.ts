@@ -9,7 +9,7 @@ function resolveLocalAsset(relativePath: string): string {
 }
 
 export const WASSA_ASSETS = {
-  logo: resolveLocalAsset('assets/aistudio/WhatsApp_Image_2026-12-28_at_11.13.52_6e08d554.jpeg'),
+  logo: resolveLocalAsset('assets/aistudio/1000113424_5f2ff6b1.jpg'),
   heroMakkah: resolveLocalAsset('src/assets/images/hero_masjidil_haram_1798433781844.jpg'),
   cityMadinah: resolveLocalAsset('src/assets/images/city_masjid_nabawi_1798433782858.jpg'),
   kurmaAjwa: resolveLocalAsset('src/assets/images/product_kurma_ajwa_1798433781906.jpg'),

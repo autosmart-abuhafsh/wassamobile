@@ -16,7 +16,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navigasi bawah seluler"
-      className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#EAEAEA] bg-white/95 backdrop-blur-md transition-colors md:hidden dark:border-[#262626] dark:bg-[#121212]/95"
+      className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#EAEAEA] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-colors md:hidden dark:border-[#262626] dark:bg-[#121212]/95"
     >
       <div className="grid h-14 grid-cols-5">
         {ITEMS.map(({ label, route: target, match, Icon }) => {
@@ -26,18 +26,18 @@ export function BottomNav() {
               key={label}
               type="button"
               onClick={() => navigate(target)}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+              className={`flex min-w-0 flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors sm:text-[11px] ${
                 active ? 'text-[#171717] dark:text-white' : 'text-[#666666] dark:text-[#9E9E96]'
               }`}
             >
               <span
-                className={`inline-flex h-6 w-10 items-center justify-center rounded-md ${
+                className={`inline-flex h-6 w-10 items-center justify-center rounded-md transition-colors ${
                   active ? 'bg-[#F5C400] text-[#171717]' : ''
                 }`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
               </span>
-              <span>{label}</span>
+              <span className="truncate">{label}</span>
             </button>
           );
         })}

@@ -17,6 +17,11 @@ export interface CityInfo {
   popularAreas: string[];
 }
 
+export interface SubcategoryGroup {
+  label: string;
+  items: string[];
+}
+
 export interface Category {
   id: string;
   slug: string;
@@ -25,6 +30,7 @@ export interface Category {
   description: string;
   iconName: string;
   subcategories: string[];
+  subcategoryGroups?: SubcategoryGroup[];
   order: number;
   type: 'produk' | 'jasa' | 'keduanya';
   showInQuickMenu: boolean;

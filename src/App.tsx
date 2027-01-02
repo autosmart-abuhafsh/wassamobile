@@ -54,7 +54,9 @@ function WassaShell() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-20 right-4 z-50 flex max-w-sm items-center gap-3 rounded-xl border border-white/15 bg-[#171717] px-4 py-3 text-xs font-medium text-white shadow-xl md:top-5 md:right-6 dark:border-[#F5C400]/40"
+          className={`fixed inset-x-3 z-50 flex items-center gap-3 rounded-xl border border-white/15 bg-[#171717] px-4 py-3 text-xs font-medium text-white shadow-xl md:inset-x-auto md:top-5 md:right-6 md:bottom-auto md:max-w-sm dark:border-[#F5C400]/40 ${
+            isAdmin ? 'bottom-4' : 'bottom-18'
+          }`}
         >
           <span
             className={`h-2 w-2 shrink-0 rounded-full ${
@@ -66,12 +68,12 @@ function WassaShell() {
             }`}
             aria-hidden="true"
           />
-          <span className="leading-snug">{toast.text}</span>
+          <span className="min-w-0 flex-1 leading-snug">{toast.text}</span>
           <button
             type="button"
             onClick={dismissToast}
             aria-label="Tutup notifikasi"
-            className="ml-1 text-[#C8C8C4] hover:text-white"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#C8C8C4] hover:bg-white/10 hover:text-white"
           >
             <X className="h-3.5 w-3.5" />
           </button>

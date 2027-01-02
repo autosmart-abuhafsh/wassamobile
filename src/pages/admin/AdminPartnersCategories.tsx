@@ -362,7 +362,7 @@ export function AdminCategoriesPanel() {
                 onChange={(e) => setEditing({ ...editing, iconName: e.target.value })}
                 className="mt-1 h-10 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 text-sm focus:border-[#171717] focus:outline-none dark:border-[#333333] dark:bg-[#111111] dark:text-white dark:focus:border-[#F5C400]"
               >
-                {['Building2', 'Bus', 'Banknote', 'Utensils', 'Cookie', 'Coffee', 'Sparkles', 'ShoppingBag', 'Gift', 'FileCheck2', 'Compass', 'Shirt', 'UserRound', 'Droplets', 'Flame', 'LayoutGrid'].map(
+                {['Building2', 'Bus', 'Banknote', 'Utensils', 'Cookie', 'Coffee', 'Sparkles', 'ShoppingBag', 'Gift', 'FileCheck2', 'Compass', 'Shirt', 'WashingMachine', 'Home', 'Store', 'UserRound', 'Droplets', 'Flame', 'LayoutGrid'].map(
                   (icon) => (
                     <option key={icon} value={icon}>
                       {icon}

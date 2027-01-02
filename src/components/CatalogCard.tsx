@@ -49,7 +49,7 @@ export function CatalogCard({ item }: { item: UnifiedCatalogEntry }) {
         />
       </button>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         {/* Metadata tanpa pill enclosure */}
         <p className="text-xs font-medium text-[#666666] dark:text-[#A8A8A0]">
           <span>{item.categoryName}</span>{' '}
@@ -67,7 +67,7 @@ export function CatalogCard({ item }: { item: UnifiedCatalogEntry }) {
           </button>
         </h3>
 
-        <div className="mt-2 flex items-baseline gap-2 tabular-nums">
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
           <span
             className={`text-sm font-semibold ${
               price.isAskPrice ? 'text-[#555555] dark:text-[#C8C8C4]' : 'text-[#171717] dark:text-[#F5C400]'
@@ -92,11 +92,11 @@ export function CatalogCard({ item }: { item: UnifiedCatalogEntry }) {
           {item.isDemoData ? ' · Data Demo' : ''}
         </p>
 
-        <div className="mt-auto flex items-center gap-2 pt-5">
+        <div className="mt-auto grid grid-cols-2 items-center gap-2 pt-4 sm:pt-5">
           <button
             type="button"
             onClick={openDetail}
-            className="h-9 flex-1 rounded-lg border border-[#EAEAEA] bg-white px-3 text-xs font-semibold text-[#171717] whitespace-nowrap transition-colors hover:border-[#171717] focus-visible:outline-2 focus-visible:outline-[#171717] dark:border-[#333333] dark:bg-[#222222] dark:text-white dark:hover:border-[#F5C400]"
+            className="h-10 rounded-lg border border-[#EAEAEA] bg-white px-3 text-xs font-semibold text-[#171717] whitespace-nowrap transition-colors hover:border-[#171717] focus-visible:outline-2 focus-visible:outline-[#171717] sm:h-9 dark:border-[#333333] dark:bg-[#222222] dark:text-white dark:hover:border-[#F5C400]"
           >
             Detail
           </button>
@@ -112,7 +112,7 @@ export function CatalogCard({ item }: { item: UnifiedCatalogEntry }) {
             message={waMessage}
             label="WhatsApp"
             variant="compact"
-            className="h-9 flex-1"
+            className="h-10 sm:h-9"
           />
         </div>
       </div>

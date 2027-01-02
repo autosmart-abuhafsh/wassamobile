@@ -94,10 +94,12 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] ${variantClasses} ${fullWidth ? 'w-full' : ''} ${className}`}
+      className={`inline-flex min-h-[40px] max-w-full items-center justify-center gap-2 rounded-lg text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] ${
+        fullWidth ? 'w-full whitespace-normal leading-tight' : 'whitespace-nowrap shrink-0'
+      } ${variantClasses} ${className}`}
     >
-      <MessageCircle className={variant === 'compact' ? 'h-3.5 w-3.5' : 'h-4 w-4'} aria-hidden="true" />
-      <span>{label}</span>
+      <MessageCircle className={`${variant === 'compact' ? 'h-3.5 w-3.5' : 'h-4 w-4'} shrink-0`} aria-hidden="true" />
+      <span className="min-w-0">{label}</span>
     </a>
   );
 }
@@ -132,10 +134,10 @@ export function FloatingWhatsAppButton() {
           );
         }
       }}
-      className="fixed right-4 bottom-20 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#F5C400] text-[#171717] shadow-lg transition-transform duration-150 hover:scale-105 hover:bg-[#dfb200] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] md:right-6 md:bottom-6 md:h-13 md:w-auto md:gap-2 md:px-5"
+      className="fixed right-6 bottom-6 z-40 hidden h-13 items-center justify-center gap-2 rounded-full bg-[#F5C400] px-5 text-[#171717] shadow-lg transition-transform duration-150 hover:scale-105 hover:bg-[#dfb200] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] md:inline-flex"
     >
       <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-      <span className="hidden text-sm font-semibold whitespace-nowrap md:inline">
+      <span className="text-sm font-semibold whitespace-nowrap">
         WhatsApp WASSA
       </span>
     </a>

@@ -94,15 +94,15 @@ export function CityPage({ cityId }: { cityId: 'makkah' | 'madinah' }) {
             </button>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-2.5">
+          <div className="no-scrollbar -mx-4 mt-5 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-6 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0">
             {cityCategories.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => goToCatalog({ city: cityId, categoryId: cat.id })}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#EAEAEA] bg-white px-4 py-2.5 text-xs font-semibold text-[#171717] transition-colors hover:border-[#171717] hover:bg-[#F5C400] dark:border-[#2C2C2C] dark:bg-[#171717] dark:text-[#EAEAE4] dark:hover:border-[#F5C400] dark:hover:bg-[#F5C400] dark:hover:text-[#171717]"
+                className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2 text-xs font-semibold text-[#171717] whitespace-nowrap transition-colors hover:border-[#171717] hover:bg-[#F5C400] sm:px-4 sm:py-2.5 dark:border-[#2C2C2C] dark:bg-[#171717] dark:text-[#EAEAE4] dark:hover:border-[#F5C400] dark:hover:bg-[#F5C400] dark:hover:text-[#171717]"
               >
-                <CategoryIcon name={cat.iconName} className="h-4 w-4" />
+                <CategoryIcon name={cat.iconName} className="h-4 w-4 shrink-0" />
                 <span>{cat.name}</span>
               </button>
             ))}

@@ -47,6 +47,48 @@ export const localDemoRepository: WassaDataRepository = {
       if (isValidDatasetShape(parsed)) {
         const seed = cloneSeed();
         const needsAdminReset = !parsed.admin.username || !parsed.admin.mfaPasswordHash || !parsed.admin.pinHash;
+        const storedVersion = parsed.schemaVersion ?? 1;
+
+        if (storedVersion < seed.schemaVersion) {
+          const seedProductMap = new Map(seed.products.map((p) => [p.id, p]));
+          const existingProductIds = new Set(parsed.products.map((p) => p.id));
+          const mergedProducts = [
+            ...parsed.products.map((p) => {
+              const seedItem = seedProductMap.get(p.id);
+              if (p.isDemoData && seedItem) {
+                return { ...p, categoryId: seedItem.categoryId, subcategory: seedItem.subcategory };
+              }
+              return p;
+            }),
+            ...seed.products.filter((p) => !existingProductIds.has(p.id)),
+          ];
+
+          const seedServiceMap = new Map(seed.services.map((s) => [s.id, s]));
+          const existingServiceIds = new Set(parsed.services.map((s) => s.id));
+          const mergedServices = [
+            ...parsed.services.map((s) => {
+              const seedItem = seedServiceMap.get(s.id);
+              if (s.isDemoData && seedItem) {
+                return { ...s, categoryId: seedItem.categoryId, subcategory: seedItem.subcategory };
+              }
+              return s;
+            }),
+            ...seed.services.filter((s) => !existingServiceIds.has(s.id)),
+          ];
+
+          const migrated: WassaDataset = {
+            ...parsed,
+            schemaVersion: seed.schemaVersion,
+            categories: seed.categories,
+            products: mergedProducts,
+            services: mergedServices,
+            admin: needsAdminReset ? seed.admin : parsed.admin,
+            appsScript: parsed.appsScript ?? seed.appsScript,
+          };
+          this.save(migrated);
+          return migrated;
+        }
+
         return {
           ...parsed,
           admin: needsAdminReset ? seed.admin : parsed.admin,
